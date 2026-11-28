@@ -60,3 +60,4 @@ dialog{max-height:90vh;overflow:auto}
 .dh{font-weight:600}.bd{display:block;font-weight:400;font-size:.78rem;color:var(--m)}
 .stop{background:#fdecea;color:#7a1f16;padding:10px 14px;border-radius:10px;font-size:.9rem}
 .src{font-size:.85rem;color:var(--m);margin-top:12px}.src a{color:var(--g2)}
+.aid{background:#fdecea;border-left:5px solid #d9534f;border-radius:12px;padding:12px 18px;margin:10px 0 14px;font-size:.92rem}.aid ul{margin:6px 0 0;padding-left:18px}.aid[hidden]{display:none}.cats{max-width:900px}

@@ -30,9 +30,14 @@ grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c)c.
 grid.onclick=e=>{
   const c=e.target.closest(".card");if(!c)return;
   const h=HERBS.find(x=>x.id===c.dataset.id);
+  const d=h.dosing;
   $("#dbody").innerHTML=`<h2>${h.emoji} ${esc(h.name)}</h2><small><i>${esc(h.en)}</i></small>
   <dl><dt>ส่วนที่ใช้</dt><dd>${esc(h.part)}</dd><dt>สรรพคุณตามภูมิปัญญา</dt><dd>${esc(h.use)}</dd>
-  <dt>วิธีใช้เบื้องต้น</dt><dd>${esc(h.how)}</dd><dt>⚠️ ข้อควรระวัง</dt><dd class="cau">${esc(h.caution)}</dd></dl>`;
+  <dt>วิธีใช้เบื้องต้น</dt><dd>${esc(h.how)}</dd></dl>
+  <div class="dose ${d.ver?"ok":"na"}"><div class="dh">💊 ขนาดและวิธีรับประทาน <span class="bd">${d.ver?"มีแหล่งอ้างอิง (ตรวจสอบกับฉลาก/เภสัชกร)":"ไม่มีขนาดมาตรฐานยืนยัน"}</span></div>
+  <dl><dt>ขนาดที่ใช้</dt><dd>${esc(d.dose)}</dd><dt>เวลาที่กิน</dt><dd>${esc(d.when)}</dd><dt>ขนาดสูงสุด (Max dose)</dt><dd>${esc(d.maxd)}</dd><dt>ผลข้างเคียง</dt><dd>${esc(d.side)}</dd></dl></div>
+  <dl><dt>⚠️ ข้อควรระวัง</dt><dd class="cau">${esc(h.caution)}</dd></dl>
+  <p class="stop">🛑 ${esc(STOP)}</p>`;
   $("#dlg").showModal();
 };
 $("#x").onclick=()=>$("#dlg").close();

@@ -11,7 +11,8 @@ const NOTE={"ตา":"👁️ หมายเหตุ: ห้ามใส่ห
 "น้ำตาล/ความดัน":"หมายเหตุ: ห้ามหยุดหรือลดยาเบาหวาน/ความดันเองเพราะใช้สมุนไพร อาจเสี่ยงน้ำตาลหรือความดันต่ำเกินไป",
 "ระบบประสาท/การนอน":"หมายเหตุ: นอนไม่หลับเรื้อรัง/วิตกกังวลรุนแรงควรพบแพทย์ ห้ามขับขี่หากง่วงซึม",
 "สุขภาพเพศชาย":"หมายเหตุ: ระวังผลิตภัณฑ์ไม่ขึ้นทะเบียนที่ลักลอบผสมยา ปัญหาสมรรถภาพควรปรึกษาแพทย์","ชะลอวัย":"หมายเหตุ: ยังไม่มีหลักฐานทางวิทยาศาสตร์เพียงพอว่าสมุนไพรชนิดใดทำให้ \"ย้อนวัย\" ได้ ที่กล่าวถึงคือสารต้านอนุมูลอิสระตามธรรมชาติและการดูแลสุขภาพ/ผิวพรรณทั่วไป การนอนพอ ออกกำลังกาย กินผักผลไม้ และกันแดดสำคัญกว่า"};
-let cat="ทั้งหมด",q="";
+const BASETITLE=document.title;
+let cat="ทั้งหมด",q=new URLSearchParams(location.search).get("q")||"";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -38,9 +39,10 @@ grid.addEventListener("pointermove",e=>{
   c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
 });
 grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c)c.style.transform=""});
-grid.onclick=e=>{
-  const c=e.target.closest(".card");if(!c)return;
-  const h=HERBS.find(x=>x.id===c.dataset.id);
+function openHerb(id,push=true){
+  const h=HERBS.find(x=>x.id===id);if(!h)return;
+  if(push)history.replaceState(null,"","#"+id);
+  document.title=`${h.name} สรรพคุณ วิธีใช้ ข้อควรระวัง | สมุนไพรไทย`;
   const d=h.dosing;
   $("#dbody").innerHTML=`<h2>${h.emoji} ${esc(h.name)}</h2><small><i>${esc(h.en)}</i></small>
   <dl><dt>ส่วนที่ใช้</dt><dd>${esc(h.part)}</dd><dt>สรรพคุณตามภูมิปัญญา</dt><dd>${esc(h.use)}</dd>
@@ -48,10 +50,16 @@ grid.onclick=e=>{
   <div class="dose ${d.ver?"ok":"na"}"><div class="dh">💊 ขนาดและวิธีรับประทาน <span class="bd">${d.ver?"มีแหล่งอ้างอิง (ตรวจสอบกับฉลาก/เภสัชกร)":"ไม่มีขนาดมาตรฐานยืนยัน"}</span></div>
   <dl><dt>ขนาดที่ใช้</dt><dd>${esc(d.dose)}</dd><dt>เวลาที่กิน</dt><dd>${esc(d.when)}</dd><dt>ขนาดสูงสุด (Max dose)</dt><dd>${esc(d.maxd)}</dd><dt>ผลข้างเคียง</dt><dd>${esc(d.side)}</dd></dl></div>
   <dl><dt>⚠️ ข้อควรระวัง</dt><dd class="cau">${esc(h.caution)}</dd></dl>
-  <p class="stop">🛑 ${esc(STOP)}</p>`;
+  <p class="stop">🛑 ${esc(STOP)}</p>
+  <p class="acts"><a class="btn sm" href="herbs/${h.id}.html">ดูหน้าเต็ม</a> <button class="btn sm alt" id="shr">แชร์</button></p>`;
+  $("#shr").onclick=()=>{const u=new URL("herbs/"+h.id+".html",location.href).href;
+    if(navigator.share)navigator.share({title:h.name+" — สมุนไพรไทย",url:u}).catch(()=>{});
+    else navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>{$("#shr").textContent="คัดลอกลิงก์แล้ว ✓"});};
   $("#dlg").showModal();
-};
+}
+grid.onclick=e=>{const c=e.target.closest(".card");if(c)openHerb(c.dataset.id)};
 $("#x").onclick=()=>$("#dlg").close();
+$("#dlg").addEventListener("close",()=>{history.replaceState(null,"",location.pathname+location.search);document.title=BASETITLE});
 $("#dlg").onclick=e=>{if(e.target.id==="dlg")e.target.close()};
 
 // วงแหวน 3D หมุนได้ (ลากเพื่อหมุน)
@@ -74,3 +82,12 @@ stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",e
   requestAnimationFrame(loop);
 })();
 render();
+
+$("#q").value=q;if(q)render();
+if(HERBS.some(h=>h.id===location.hash.slice(1)))openHerb(location.hash.slice(1),false);
+// สมุนไพรแนะนำวันนี้
+{const d=new Date(),i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%HERBS.length,h=HERBS[i];
+ $("#today").innerHTML=`<span>⭐ สมุนไพรแนะนำวันนี้</span> <button data-id="${h.id}">${h.emoji} ${esc(h.name)}</button>`;
+ $("#today button").onclick=e=>openHerb(e.currentTarget.dataset.id);}
+// กด / เพื่อค้นหา
+addEventListener("keydown",e=>{if(e.key==="/"&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus();$("#herbs").scrollIntoView()}});

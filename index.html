@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>สมุนไพรไทย — คลังความรู้</title>
-<meta name="description" content="รู้จักสมุนไพรไทย สรรพคุณตามภูมิปัญญา วิธีใช้ และข้อควรระวัง">
+<title>สมุนไพรไทย สรรพคุณ วิธีใช้ ข้อควรระวัง | คลังความรู้สมุนไพร 37 ชนิด ค้นหาตามอวัยวะ</title>
+<meta name="description" content="คลังความรู้สมุนไพรไทย 37 ชนิด ค้นหาตามอวัยวะและอาการ สรรพคุณตามภูมิปัญญา วิธีใช้ ขนาด ผลข้างเคียง ข้อควรระวัง พร้อมปฐมพยาบาลอุบัติเหตุเบื้องต้น">
+<meta name="keywords" content="สมุนไพรไทย,สรรพคุณสมุนไพร,ฟ้าทะลายโจร,ขมิ้นชัน,ขิง,กระชายขาว,สมุนไพรชะลอวัย,สมุนไพรแก้ปวด,ข้อควรระวังสมุนไพร">
+<meta name="theme-color" content="#0f3d24"><link rel="canonical" href="https://nopporn23.github.io/Thai_Herb/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website"><meta property="og:locale" content="th_TH"><meta property="og:site_name" content="สมุนไพรไทย">
+<meta property="og:title" content="สมุนไพรไทย — คลังความรู้ 37 ชนิด ค้นหาตามอวัยวะ"><meta property="og:description" content="สรรพคุณ วิธีใช้ ขนาด ผลข้างเคียง ข้อควรระวัง และปฐมพยาบาลเบื้องต้น">
+<meta property="og:url" content="https://nopporn23.github.io/Thai_Herb/"><meta property="og:image" content="https://nopporn23.github.io/Thai_Herb/og.png"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"สมุนไพรไทย","url":"https://nopporn23.github.io/Thai_Herb/","inLanguage":"th","potentialAction":{"@type":"SearchAction","target":"https://nopporn23.github.io/Thai_Herb/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
@@ -24,6 +31,7 @@
       <h1>คลังความรู้<br><em>สมุนไพรไทย</em></h1>
       <p>รวบรวมสมุนไพรใกล้ตัว สรรพคุณตามภูมิปัญญา วิธีใช้เบื้องต้น และข้อควรระวัง ค้นหาง่าย ใช้ได้ทุกอุปกรณ์</p>
       <a class="btn" href="#herbs">เริ่มค้นหา ↓</a>
+      <div id="today" class="today"></div>
       <div class="stats"><div><b id="s1">0</b><span>สมุนไพร</span></div><div><b id="s2">0</b><span>หมวดหมู่</span></div><div><b>100%</b><span>มีข้อควรระวัง</span></div></div>
     </div>
     <div class="stage" aria-label="สมุนไพร 3 มิติ ลากเพื่อหมุน">
@@ -34,6 +42,7 @@
 </section>
 
 <main class="wrap" id="herbs">
+  <noscript><p>ต้องเปิด JavaScript เพื่อค้นหา หรือเลือกสมุนไพรจากรายการท้ายหน้า</p></noscript>
   <div class="tools">
     <input id="q" type="search" placeholder="🔍 ค้นหา เช่น ขมิ้น, ท้องอืด, ผิวหนัง…" aria-label="ค้นหาสมุนไพร">
     <div id="cats" class="cats"></div>
@@ -52,7 +61,7 @@
 <a href="https://gdc.dtam.moph.go.th/" target="_blank" rel="noopener">ข้อมูลยาแผนไทยและยาจากสมุนไพร</a> ·
 <a href="https://satun.moph.go.th/" target="_blank" rel="noopener">รายการยาสมุนไพรทดแทนยาแผนปัจจุบัน 31 รายการ</a>.
 สมุนไพรชนิดอื่นยังไม่มีขนาดมาตรฐานที่ตรวจสอบได้ จึงไม่ระบุตัวเลข ตัวเลขทั้งหมดเป็นข้อมูลอ้างอิงเบื้องต้น ไม่ใช่ใบสั่งยา</p></div></section>
-<footer><div class="wrap">© สมุนไพรไทย · เพื่อการศึกษา</div></footer>
+<footer><div class="wrap"><nav class="all" aria-label="สมุนไพรทั้งหมด"><b>สมุนไพรทั้งหมด:</b> <!--HL--><a href="herbs/andrographis.html">ฟ้าทะลายโจร</a> · <a href="herbs/turmeric.html">ขมิ้นชัน</a> · <a href="herbs/ginger.html">ขิง</a> · <a href="herbs/krachai.html">กระชายขาว</a> · <a href="herbs/lemongrass.html">ตะไคร้</a> · <a href="herbs/aloe.html">ว่านหางจระเข้</a> · <a href="herbs/centella.html">บัวบก</a> · <a href="herbs/garlic.html">กระเทียม</a> · <a href="herbs/moringa.html">มะรุม</a> · <a href="herbs/holybasil.html">กะเพรา</a> · <a href="herbs/galangal.html">ข่า</a> · <a href="herbs/pandan.html">เตยหอม</a> · <a href="herbs/amla.html">มะขามป้อม</a> · <a href="herbs/butterfly.html">อัญชัน</a> · <a href="herbs/roselle.html">กระเจี๊ยบแดง</a> · <a href="herbs/gac.html">ฟักข้าว</a> · <a href="herbs/plai.html">ไพล</a> · <a href="herbs/clinacanthus.html">เสลดพังพอน</a> · <a href="herbs/orthosiphon.html">หญ้าหนวดแมว</a> · <a href="herbs/senna.html">ขี้เหล็ก</a> · <a href="herbs/bittergourd.html">มะระขี้นก</a> · <a href="herbs/clove.html">กานพลู</a> · <a href="herbs/guava.html">ใบฝรั่ง</a> · <a href="herbs/kaffir.html">มะกรูด</a> · <a href="herbs/lime.html">มะนาว</a> · <a href="herbs/krachaidam.html">กระชายดำ</a> · <a href="herbs/derris.html">เถาวัลย์เปรียง</a> · <a href="herbs/chrysanthemum.html">เก๊กฮวย</a> · <a href="herbs/rangjuet.html">รางจืด</a> · <a href="herbs/lotus.html">บัวหลวง</a> · <a href="herbs/mulberry.html">ใบหม่อน</a> · <a href="herbs/wanchak.html">ว่านชักมดลูก</a> · <a href="herbs/bananablossom.html">หัวปลี</a> · <a href="herbs/boraphet.html">บอระเพ็ด</a> · <a href="herbs/makhamkhaek.html">มะขามแขก</a> · <a href="herbs/mint.html">สะระแหน่</a> · <a href="herbs/maeaeng.html">มะแว้ง</a><!--/HL--></nav>© สมุนไพรไทย · เพื่อการศึกษา</div></footer>
 <dialog id="dlg"><button id="x" aria-label="ปิด">✕</button><div id="dbody"></div></dialog>
 <script src="herbs.js"></script>
 <script src="app.js"></script>

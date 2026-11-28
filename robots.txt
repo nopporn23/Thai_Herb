@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nopporn23.github.io/Thai_Herb/sitemap.xml

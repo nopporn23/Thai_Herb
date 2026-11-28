@@ -50,6 +50,8 @@ function openHerb(id,push=true){
   <div class="dose ${d.ver?"ok":"na"}"><div class="dh">💊 ขนาดและวิธีรับประทาน <span class="bd">${d.ver?"มีแหล่งอ้างอิง (ตรวจสอบกับฉลาก/เภสัชกร)":"ไม่มีขนาดมาตรฐานยืนยัน"}</span></div>
   <dl><dt>ขนาดที่ใช้</dt><dd>${esc(d.dose)}</dd><dt>เวลาที่กิน</dt><dd>${esc(d.when)}</dd><dt>ขนาดสูงสุด (Max dose)</dt><dd>${esc(d.maxd)}</dd><dt>ผลข้างเคียง</dt><dd>${esc(d.side)}</dd></dl></div>
   <dl><dt>⚠️ ข้อควรระวัง</dt><dd class="cau">${esc(h.caution)}</dd></dl>
+  <div class="grow"><div class="dh">🌱 วิธีปลูก</div><dl><dt>การขยายพันธุ์</dt><dd>${esc(h.grow.how)}</dd><dt>แสง/ดิน/น้ำ</dt><dd>${esc(h.grow.env)}</dd><dt>การเก็บเกี่ยว</dt><dd>${esc(h.grow.harvest)}</dd></dl><small>${esc(GROWNOTE)}</small></div>
+  <div class="grow buy"><div class="dh">🛒 แหล่งหา</div><p>${esc(h.buy)}</p></div>
   <p class="stop">🛑 ${esc(STOP)}</p>
   <p class="acts"><a class="btn sm" href="herbs/${h.id}.html">ดูหน้าเต็ม</a> <button class="btn sm alt" id="shr">แชร์</button></p>`;
   $("#shr").onclick=()=>{const u=new URL("herbs/"+h.id+".html",location.href).href;

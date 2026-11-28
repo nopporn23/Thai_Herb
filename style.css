@@ -79,3 +79,4 @@ footer .all{font-size:.82rem;line-height:2;margin-bottom:10px}footer .all a{colo
 }
 .grow{border:1px solid #cfe3d2;background:#f1f8f1;border-radius:12px;padding:12px 14px;margin:12px 0}.grow.buy{background:#f6f4ec;border-color:#e6e0cc}.grow p{margin:4px 0 0}.grow small{color:var(--m)}
 .sh{margin:40px 0 14px;color:var(--g1)}.srcgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.srcgrid>div{background:#fff;border:1px solid #e3ece1;border-radius:var(--r);padding:16px}.srcgrid p{margin:6px 0 0;font-size:.92rem;color:var(--m)}
+.cats.collapsed{max-height:92px;overflow:hidden}.cats .more{background:transparent;border-style:dashed}

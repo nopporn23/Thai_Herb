@@ -1,6 +1,11 @@
 const $=s=>document.querySelector(s);
 const cats=["ทั้งหมด",...new Set(HERBS.flatMap(h=>[h.cat,...(h.also||[])]))];
-const NOTE={"ตา":"👁️ หมายเหตุ: ห้ามใส่หรือล้างตาด้วยสมุนไพร ตาแดง ปวดตา มองไม่ชัดเฉียบพลัน หรืออุบัติเหตุที่ตา ให้พบจักษุแพทย์ทันที",
+const CAN="มะเร็ง (ข้อมูลสำหรับผู้ป่วย)";
+const CANWARN="🎗️ ยังไม่มีสมุนไพรชนิดใดพิสูจน์ได้ว่ารักษามะเร็งในคน งานวิจัยส่วนใหญ่เป็นการทดลองในห้องปฏิบัติการหรือสัตว์ ห้ามหยุด/เลื่อนการรักษาหลักเพราะสมุนไพร สมุนไพรหลายชนิดรบกวนยาเคมีบำบัด ฉายแสง ยาต้านการแข็งตัวของเลือด หรือทำให้ตับ/ไตเสียหาย ต้องแจ้งทีมแพทย์ผู้รักษาก่อนใช้ทุกชนิด ระวังโฆษณา \"รักษามะเร็งหายขาด\"";
+const NOTE={[CAN]:CANWARN,
+"ริดสีดวง/ทวารหนัก":"หมายเหตุ: ถ่ายเป็นเลือด/ถ่ายดำ ต้องพบแพทย์เพื่อแยกโรคร้ายแรง ไม่ควรรักษาเองต่อเนื่อง",
+"เลิกบุหรี่":"🚭 สายด่วนเลิกบุหรี่ 1600 สมุนไพรเป็นเพียงตัวช่วย ควรใช้ร่วมกับโปรแกรมเลิกบุหรี่",
+"กระเพาะอาหาร":"หมายเหตุ: อาเจียนเป็นเลือด ถ่ายดำ ปวดท้องรุนแรง หรืออาการเรื้อรัง ต้องพบแพทย์","ตา":"👁️ หมายเหตุ: ห้ามใส่หรือล้างตาด้วยสมุนไพร ตาแดง ปวดตา มองไม่ชัดเฉียบพลัน หรืออุบัติเหตุที่ตา ให้พบจักษุแพทย์ทันที",
 "ตับ/พิษ":"🚨 ได้รับสารพิษ/ยาเกินขนาด โทร 1669 หรือศูนย์พิษวิทยา 1367 ทันที สมุนไพรไม่ใช้แทนการรักษา และสมุนไพรบางชนิดทำให้ตับอักเสบได้ ผู้มีโรคตับต้องปรึกษาแพทย์",
 "หัวใจ/หลอดเลือด":"❤️ เจ็บแน่นหน้าอก ใจสั่น เหนื่อยผิดปกติ หน้ามืด หรืออ่อนแรงครึ่งซีก โทร 1669 ทันที ห้ามหยุดยาโรคหัวใจ/ความดันเองเพราะใช้สมุนไพร",
 "สตรี/แม่ให้นม":"หมายเหตุ: หญิงตั้งครรภ์/ให้นมบุตรควรปรึกษาแพทย์ก่อนใช้สมุนไพรทุกชนิด เลือดออกผิดปกติหรือปวดท้องน้อยรุนแรงต้องพบแพทย์",
@@ -12,22 +17,23 @@ const NOTE={"ตา":"👁️ หมายเหตุ: ห้ามใส่ห
 "ระบบประสาท/การนอน":"หมายเหตุ: นอนไม่หลับเรื้อรัง/วิตกกังวลรุนแรงควรพบแพทย์ ห้ามขับขี่หากง่วงซึม",
 "สุขภาพเพศชาย":"หมายเหตุ: ระวังผลิตภัณฑ์ไม่ขึ้นทะเบียนที่ลักลอบผสมยา ปัญหาสมรรถภาพควรปรึกษาแพทย์","ชะลอวัย":"หมายเหตุ: ยังไม่มีหลักฐานทางวิทยาศาสตร์เพียงพอว่าสมุนไพรชนิดใดทำให้ \"ย้อนวัย\" ได้ ที่กล่าวถึงคือสารต้านอนุมูลอิสระตามธรรมชาติและการดูแลสุขภาพ/ผิวพรรณทั่วไป การนอนพอ ออกกำลังกาย กินผักผลไม้ และกันแดดสำคัญกว่า"};
 const BASETITLE=document.title;
-let cat="ทั้งหมด",q=new URLSearchParams(location.search).get("q")||"";
+let catsOpen=false;let cat="ทั้งหมด",q=new URLSearchParams(location.search).get("q")||"";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 $("#s1").textContent=HERBS.length;$("#s2").textContent=cats.length-1;
 
 function render(){
-  $("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  $("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")+`<button class="more" id="more">${catsOpen?"ย่อ ▲":"ดูทั้งหมด ▼"}</button>`;
+  $("#cats").classList.toggle("collapsed",!catsOpen);
   const k=q.trim().toLowerCase();
-  const list=HERBS.filter(h=>(cat==="ทั้งหมด"||h.cat===cat||(h.also||[]).includes(cat))&&(!k||[h.name,h.en,h.use,h.cat,h.part].join(" ").toLowerCase().includes(k)));
+  const list=HERBS.filter(h=>(cat==="ทั้งหมด"||h.cat===cat||(h.also||[]).includes(cat))&&(!k||[h.name,h.en,h.use,h.cat,h.part,(h.also||[]).join(" ")].join(" ").toLowerCase().includes(k)));
   $("#count").textContent=`พบ ${list.length} รายการ`+(NOTE[cat]?" — "+NOTE[cat]:"");
   $("#aid").hidden=cat!=="อุบัติเหตุ/แผล";
   $("#grid").innerHTML=list.map(h=>`<button class="card" data-id="${h.id}"><div class="e">${h.emoji}</div><h3>${esc(h.name)}</h3><small>${esc(h.en)}</small><br><span class="tag">${esc(h.cat)}</span></button>`).join("")||"<p>ไม่พบสมุนไพรที่ค้นหา</p>";
 }
 $("#q").oninput=e=>{q=e.target.value;render()};
-$("#cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;render()}};
+$("#cats").onclick=e=>{if(e.target.id==="more"){catsOpen=!catsOpen;render();return}if(e.target.dataset.c){cat=e.target.dataset.c;render()}};
 
 // 3D tilt บนการ์ด
 const grid=$("#grid");
@@ -52,6 +58,7 @@ function openHerb(id,push=true){
   <dl><dt>⚠️ ข้อควรระวัง</dt><dd class="cau">${esc(h.caution)}</dd></dl>
   <div class="grow"><div class="dh">🌱 วิธีปลูก</div><dl><dt>การขยายพันธุ์</dt><dd>${esc(h.grow.how)}</dd><dt>แสง/ดิน/น้ำ</dt><dd>${esc(h.grow.env)}</dd><dt>การเก็บเกี่ยว</dt><dd>${esc(h.grow.harvest)}</dd></dl><small>${esc(GROWNOTE)}</small></div>
   <div class="grow buy"><div class="dh">🛒 แหล่งหา</div><p>${esc(h.buy)}</p></div>
+  ${(h.cat===CAN||(h.also||[]).includes(CAN))?`<p class="stop">${esc(CANWARN)}</p>`:""}
   <p class="stop">🛑 ${esc(STOP)}</p>
   <p class="acts"><a class="btn sm" href="herbs/${h.id}.html">ดูหน้าเต็ม</a> <button class="btn sm alt" id="shr">แชร์</button></p>`;
   $("#shr").onclick=()=>{const u=new URL("herbs/"+h.id+".html",location.href).href;

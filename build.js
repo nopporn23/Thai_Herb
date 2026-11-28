@@ -5,6 +5,8 @@ const BASE=process.env.SITE_BASE||'https://nopporn23.github.io/Thai_Herb/';
 const DATE=new Date().toISOString().slice(0,10);
 const src=fs.readFileSync('herbs.js','utf8').replace(/const (HERBS|STOP|GROWNOTE)/g,'var $1');
 const {HERBS,STOP,GROWNOTE}=new Function(src+';return {HERBS,STOP,GROWNOTE}')();
+const CAN='มะเร็ง (ข้อมูลสำหรับผู้ป่วย)';
+const CANWARN='🎗️ ยังไม่มีสมุนไพรชนิดใดพิสูจน์ได้ว่ารักษามะเร็งในคน งานวิจัยส่วนใหญ่เป็นการทดลองในห้องปฏิบัติการหรือสัตว์ ห้ามหยุด/เลื่อนการรักษาหลักเพราะสมุนไพร สมุนไพรหลายชนิดรบกวนยาเคมีบำบัด ฉายแสง ยาต้านการแข็งตัวของเลือด หรือทำให้ตับ/ไตเสียหาย ต้องแจ้งทีมแพทย์ผู้รักษาก่อนใช้ทุกชนิด';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 fs.mkdirSync('herbs',{recursive:true});
 const cats=h=>[h.cat,...(h.also||[])];
@@ -32,7 +34,7 @@ for(const h of HERBS){
 <table class="t"><tr><th>ขนาดที่ใช้</th><td>${esc(d.dose)}</td></tr><tr><th>เวลาที่กิน</th><td>${esc(d.when)}</td></tr><tr><th>ขนาดสูงสุด</th><td>${esc(d.maxd)}</td></tr><tr><th>ผลข้างเคียง</th><td>${esc(d.side)}</td></tr></table>
 <h2>⚠️ ข้อควรระวัง</h2><p class="cau">${esc(h.caution)}</p>
 <h2>🌱 วิธีปลูก</h2><table class="t"><tr><th>การขยายพันธุ์</th><td>${esc(h.grow.how)}</td></tr><tr><th>แสง/ดิน/น้ำ</th><td>${esc(h.grow.env)}</td></tr><tr><th>การเก็บเกี่ยว</th><td>${esc(h.grow.harvest)}</td></tr></table><p class="sci">${esc(GROWNOTE)}</p>
-<h2>🛒 แหล่งหา</h2><p>${esc(h.buy)} <a href="../#sources">ดูวิธีเลือกซื้ออย่างปลอดภัย</a></p><p class="stop">🛑 ${esc(STOP)}</p>
+<h2>🛒 แหล่งหา</h2><p>${esc(h.buy)} <a href="../#sources">ดูวิธีเลือกซื้ออย่างปลอดภัย</a></p>${(h.cat===CAN||cats(h).includes(CAN))?`<p class="stop">${esc(CANWARN)}</p>`:""}<p class="stop">🛑 ${esc(STOP)}</p>
 <p class="warn">ข้อมูลเพื่อการศึกษาเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ ปรึกษาแพทย์/เภสัชกรก่อนใช้ โดยเฉพาะผู้ตั้งครรภ์ ให้นมบุตร มีโรคประจำตัว หรือใช้ยาอยู่</p>
 ${rel.length?`<h2>สมุนไพรที่เกี่ยวข้อง</h2><p class="rel">${rel.map(x=>`<a href="${x.id}.html">${x.emoji} ${esc(x.name)}</a>`).join('')}</p>`:''}
 <p><a class="btn" href="../#${h.id}">← กลับไปค้นหาสมุนไพรอื่น</a></p></main>

@@ -61,3 +61,14 @@ dialog{max-height:90vh;overflow:auto}
 .stop{background:#fdecea;color:#7a1f16;padding:10px 14px;border-radius:10px;font-size:.9rem}
 .src{font-size:.85rem;color:var(--m);margin-top:12px}.src a{color:var(--g2)}
 .aid{background:#fdecea;border-left:5px solid #d9534f;border-radius:12px;padding:12px 18px;margin:10px 0 14px;font-size:.92rem}.aid ul{margin:6px 0 0;padding-left:18px}.aid[hidden]{display:none}.cats{max-width:900px}
+
+.btn.sm{padding:7px 18px;font-size:.9rem;box-shadow:none}.btn.alt{background:#e6f3e3;color:var(--g1);border:0;font:inherit;cursor:pointer;border-radius:99px;font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.today{margin:18px 0 0;font-size:.9rem}.today button{background:#ffffff26;border:1px solid #ffffff55;color:#fff;padding:5px 14px;border-radius:99px;font:inherit;cursor:pointer;margin-left:6px}
+footer .all{font-size:.82rem;line-height:2;margin-bottom:10px}footer .all a{color:#cfe3d2}
+/* หน้าบทความสมุนไพร */
+.art{padding-top:26px;max-width:760px}.art h1{font-size:2rem;margin:.2em 0}.art h2{color:var(--g2);font-size:1.15rem;margin:1.4em 0 .3em}
+.crumb{font-size:.85rem;color:var(--m)}.crumb a{color:var(--g2)}.sci{color:var(--m);margin:0}
+.t{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}.t th,.t td{padding:10px 14px;border-bottom:1px solid #e6efe4;text-align:left;vertical-align:top}.t th{width:32%;color:var(--g1);background:#f1f8f1}
+.rel{display:flex;flex-wrap:wrap;gap:8px}.rel a{background:#fff;border:1px solid #d5e2d3;border-radius:99px;padding:5px 14px;text-decoration:none;color:var(--g1)}
+.art .btn{margin-top:20px}.art .cau,.art .warn,.art .stop{border-radius:10px;padding:10px 14px}.art .cau,.art .warn{background:var(--w)}.art .stop{background:#fdecea;color:#7a1f16}

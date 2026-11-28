@@ -3,6 +3,10 @@ const cats=["ทั้งหมด",...new Set(HERBS.flatMap(h=>[h.cat,...(h.als
 const NOTE={"ชะลอวัย":"หมายเหตุ: ยังไม่มีหลักฐานทางวิทยาศาสตร์เพียงพอว่าสมุนไพรชนิดใดทำให้ \"ย้อนวัย\" ได้ ที่กล่าวถึงคือสารต้านอนุมูลอิสระตามธรรมชาติและการดูแลสุขภาพ/ผิวพรรณทั่วไป การนอนพอ ออกกำลังกาย กินผักผลไม้ และกันแดดสำคัญกว่า"};
 let cat="ทั้งหมด",q="";
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+$("#s1").textContent=HERBS.length;$("#s2").textContent=cats.length-1;
+
 function render(){
   $("#cats").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
   const k=q.trim().toLowerCase();
@@ -12,7 +16,18 @@ function render(){
 }
 $("#q").oninput=e=>{q=e.target.value;render()};
 $("#cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;render()}};
-$("#grid").onclick=e=>{
+
+// 3D tilt บนการ์ด
+const grid=$("#grid");
+grid.addEventListener("pointermove",e=>{
+  if(reduce||e.pointerType==="touch")return;
+  const c=e.target.closest(".card");if(!c)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  c.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateY(-4px)`;
+  c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
+});
+grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c)c.style.transform=""});
+grid.onclick=e=>{
   const c=e.target.closest(".card");if(!c)return;
   const h=HERBS.find(x=>x.id===c.dataset.id);
   $("#dbody").innerHTML=`<h2>${h.emoji} ${esc(h.name)}</h2><small><i>${esc(h.en)}</i></small>
@@ -22,4 +37,24 @@ $("#grid").onclick=e=>{
 };
 $("#x").onclick=()=>$("#dlg").close();
 $("#dlg").onclick=e=>{if(e.target.id==="dlg")e.target.close()};
+
+// วงแหวน 3D หมุนได้ (ลากเพื่อหมุน)
+const ring=$("#ring"),n=HERBS.length;
+const R=()=>Math.round(46/Math.tan(Math.PI/n))+34;
+let radius=R();
+ring.innerHTML=HERBS.map((h,i)=>`<div class="tile" data-i="${i}"><i>${h.emoji}</i><span>${esc(h.name)}</span></div>`).join("");
+const tiles=[...ring.children];
+tiles.forEach((t,i)=>t.style.transform=`rotateY(${i*360/n}deg) translateZ(${radius}px)`);
+let ang=0,vel=reduce?0:.18,drag=false,lx=0;
+const stage=$(".stage");
+stage.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener("pointermove",e=>{if(!drag)return;vel=(e.clientX-lx)*.25;ang+=vel;lx=e.clientX});
+const end=()=>{drag=false;if(!reduce&&Math.abs(vel)<.12)vel=.18};
+stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+(function loop(){
+  if(!drag){ang+=vel;vel+=((reduce?0:.18)-vel)*.02}
+  ring.style.transform=`translateY(-50%) rotateX(-8deg) rotateY(${ang}deg)`;
+  tiles.forEach((t,i)=>{t.style.opacity=(.18+.82*(Math.cos((i*360/n+ang)*Math.PI/180)+1)/2).toFixed(2)});
+  requestAnimationFrame(loop);
+})();
 render();

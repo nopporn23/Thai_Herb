@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>สมุนไพรไทย — คลังความรู้</title>
+<meta name="description" content="รู้จักสมุนไพรไทย สรรพคุณตามภูมิปัญญา วิธีใช้ และข้อควรระวัง">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav><span class="logo">🌿 สมุนไพรไทย</span></nav>
+  <h1>คลังความรู้สมุนไพรไทย</h1>
+  <p>รวบรวมสมุนไพรใกล้ตัว สรรพคุณตามภูมิปัญญา วิธีใช้ และข้อควรระวัง</p>
+  <input id="q" type="search" placeholder="ค้นหา เช่น ขมิ้น, ท้องอืด, ผิวหนัง…" aria-label="ค้นหาสมุนไพร">
+  <div id="cats" class="cats"></div>
+</header>
+<main>
+  <p id="count" class="count"></p>
+  <section id="grid" class="grid"></section>
+</main>
+<div class="warn">⚠️ ข้อมูลเพื่อการศึกษาเบื้องต้นเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ หากมีโรคประจำตัว ตั้งครรภ์ ให้นมบุตร หรือใช้ยาอยู่ ควรปรึกษาแพทย์/เภสัชกรก่อนใช้สมุนไพร และเลือกผลิตภัณฑ์ที่ขึ้นทะเบียน อย.</div>
+<footer>© สมุนไพรไทย</footer>
+<dialog id="dlg"><button id="x" aria-label="ปิด">✕</button><div id="dbody"></div></dialog>
+<script src="herbs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

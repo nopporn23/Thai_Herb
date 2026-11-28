@@ -1,0 +1,24 @@
+:root{--g:#2e7d32;--gd:#1b4d20;--bg:#f4f8f1;--c:#fff;--t:#1f2a1f;--w:#fff4e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+.hero{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;padding:20px 16px 28px;text-align:center}
+nav{text-align:left;max-width:1000px;margin:0 auto 12px}.logo{font-weight:700}
+h1{margin:8px 0}.hero p{margin:0 0 16px;opacity:.9}
+#q{width:min(520px,100%);padding:12px 16px;border-radius:999px;border:0;font-size:1rem}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.cats button{border:1px solid #fff8;background:transparent;color:#fff;padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit}
+.cats button.on{background:#fff;color:var(--gd)}
+main{max-width:1000px;margin:0 auto;padding:16px}
+.count{color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--c);border-radius:14px;padding:16px;box-shadow:0 1px 4px #0002;cursor:pointer;border:0;text-align:left;font:inherit;color:inherit}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 12px #0003}
+.card .e{font-size:2.2rem}.card h3{margin:6px 0 0}.card small{color:#666;font-style:italic}
+.tag{display:inline-block;background:#e3f1e0;color:var(--gd);border-radius:999px;padding:2px 10px;font-size:.8rem;margin-top:8px}
+.warn{max-width:1000px;margin:16px auto;padding:12px 16px;background:var(--w);border-left:4px solid #f59e0b;border-radius:8px;font-size:.92rem}
+footer{text-align:center;color:#666;padding:16px}
+dialog{border:0;border-radius:16px;max-width:520px;width:92%;padding:22px;position:relative}
+dialog::backdrop{background:#0008}
+#x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:1.2rem;cursor:pointer}
+dialog h2{margin:0}dialog dt{font-weight:700;color:var(--gd);margin-top:10px}dialog dd{margin:0}
+.cau{background:var(--w);padding:8px 12px;border-radius:8px}
